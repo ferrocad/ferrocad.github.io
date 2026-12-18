@@ -6,6 +6,8 @@ export const SITE = {
   url: 'https://ferrocad.github.io',
   version: 'v0.1.7',
   github: 'https://github.com/ferrocad/ferrocad',
+  webApp: 'https://ferrocad.github.io/app/',
+  webRepo: 'https://github.com/ferrocad/app',
   issues: 'https://github.com/ferrocad/ferrocad/issues',
   releases: 'https://github.com/ferrocad/ferrocad/releases/latest',
   docs: 'https://ferrocad.github.io/docs/',

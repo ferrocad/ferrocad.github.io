@@ -18,10 +18,12 @@ Official FerroCAD branding
   License, Version 1.1. See public/branding/LICENSE-Noto-OFL.txt and
   src/assets/branding/LICENSE-Noto-OFL.txt.
 
-Product screenshots
-  public/images/ferrocad-shell.webp is a capture of the FerroCAD application
-  from https://github.com/ferrocad/ferrocad and remains licensed under
-  LGPL-2.1-or-later.
+Product renders and screenshots
+  public/images/hero-bracket.png is an offscreen render of the model built by
+  FerroCAD's examples/bearing_bracket.py via the repo's ferrocad_snapshot
+  renderer, and public/images/ferrocad-shell.webp is a capture of the FerroCAD
+  application. Both come from https://github.com/ferrocad/ferrocad and remain
+  licensed under LGPL-2.1-or-later.
 
 Bundled fonts
   Inter and JetBrains Mono are distributed under the SIL Open Font License,

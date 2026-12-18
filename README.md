@@ -29,12 +29,13 @@ npm run preview    # preview the production build
 | `src/components/Header.astro` | Sticky navigation, version badge and mobile menu |
 | `src/components/HeroViewport.astro` | Illustrated CAD viewport (bracket, grid, HUD, nav cube, gizmo) |
 | `src/components/Footer.astro` | Footer navigation and license line |
-| `src/data/site.ts` | Site URL, version badge, download URLs and docs links |
+| `src/data/site.ts` | Site URL, version badge, desktop/web app URLs, download URLs and docs links |
 | `src/styles/global.css` | Design tokens, reset and shared utilities |
 | `public/branding/` | Official FerroCAD wordmark, logo and icon SVGs from `ferrocad/branding/svg/` |
 | `src/assets/branding/` | Official wordmark PNG for the OG renderer plus the Noto OFL notice |
 | `src/assets/fonts/` | Inter TrueType files for the OG renderer plus its OFL notice |
 | `public/favicon.*`, `public/apple-touch-icon.png`, `public/android-chrome-*.png`, `public/site.webmanifest` | Official web icon set from `ferrocad/branding/web/` |
+| `public/images/hero-bracket.png` | FerroCAD offscreen render of `examples/bearing_bracket.py`, background keyed out |
 | `public/images/ferrocad-shell.webp` | Optimized product screenshot from `ferrocad/ferrocad` |
 | `LICENSE`, `LICENSE-LGPL-2.1.txt`, `LICENSE-APACHE.txt` | Dual-license declaration and full texts |
 | `NOTICE` | Screenshot, font, dependency and brand notices |
@@ -94,8 +95,15 @@ When the logo pack changes, re-copy the required files from `ferrocad/branding/`
   matching the workspace version in `ferrocad/ferrocad`). Update it on release.
 - Download links point at the `latest` GitHub release assets documented in the
   main repository README.
-- The hero bracket is an original inline SVG illustration, not a product
-  screenshot. The workflow screenshot is a real FerroCAD capture.
+- The browser edition lives at <https://ferrocad.github.io/app/> with its
+  publishing repository at
+  [`ferrocad/app`](https://github.com/ferrocad/app). The header, hero CTA,
+  download panel and footer link to it.
+- The hero bracket is a real FerroCAD offscreen snapshot of the parametric
+  bearing bracket from `examples/bearing_bracket.py` (Sketcher + Part, built by
+  `ferrocadcmd`, tessellated and rendered through `ferrocad_snapshot`); its
+  dark gradient background is keyed out so the site grid shows through. The
+  workflow screenshot is a real FerroCAD capture.
 
 ## License
 
