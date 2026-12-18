@@ -1,0 +1,320 @@
+---
+import { SITE } from '../data/site';
+
+const navLinks = [
+  { label: 'Features', href: '/#features' },
+  { label: 'MCP', href: '/#mcp' },
+  { label: 'Docs', href: SITE.docs, external: true },
+  { label: 'GitHub', href: SITE.github, external: true },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="FerroCAD home">
+      <img
+        src="/branding/ferrocad-wordmark-dark.svg"
+        width="1550"
+        height="480"
+        alt="FerroCAD"
+      />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noreferrer' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <a class="download-pill" href={SITE.releases} target="_blank" rel="noreferrer">
+        <span>Download</span>
+        <span class="version">{SITE.version}</span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+      >
+        <svg class="icon-open" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="icon-close" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    {
+      navLinks.map((link) => (
+        <a
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noreferrer' : undefined}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+    <a class="mobile-download" href={SITE.releases} target="_blank" rel="noreferrer">
+      Download {SITE.version}
+    </a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--line);
+    background: rgba(15, 18, 24, 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: min(100% - 48px, var(--container));
+    height: var(--header-height);
+    margin-inline: auto;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+  }
+
+  .brand img {
+    width: 188px;
+    height: auto;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    margin-left: 44px;
+  }
+
+  .desktop-nav a {
+    position: relative;
+    color: #b2bbc5;
+    font-size: 14px;
+    font-weight: 480;
+    letter-spacing: -0.005em;
+    transition: color 0.2s ease;
+  }
+
+  .desktop-nav a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -8px;
+    left: 0;
+    height: 1px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--text);
+  }
+
+  .desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .download-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 40px;
+    padding: 5px 6px 5px 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(37, 45, 55, 0.92), rgba(21, 27, 34, 0.94));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -12px rgba(0, 0, 0, 0.8);
+    color: #eef2f6;
+    font-size: 13.5px;
+    font-weight: 580;
+    letter-spacing: -0.01em;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .download-pill:hover {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: linear-gradient(180deg, rgba(43, 54, 66, 0.96), rgba(24, 31, 39, 0.96));
+    transform: translateY(-1px);
+  }
+
+  .version {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.085);
+    color: #b6c0ca;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: #c9d1d9;
+  }
+
+  .menu-toggle .icon-close {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  .mobile-nav {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .desktop-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+
+    .mobile-nav {
+      display: grid;
+      gap: 2px;
+      width: min(100% - 48px, var(--container));
+      margin: 0 auto;
+      padding: 0 0 16px;
+    }
+
+    .mobile-nav:not([data-open='true']) {
+      display: none;
+    }
+
+    .mobile-nav a {
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #c6ced6;
+      font-size: 15px;
+    }
+
+    .mobile-nav a:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .mobile-nav .mobile-download {
+      margin-top: 6px;
+      background: var(--cyan);
+      color: var(--cyan-ink);
+      font-weight: 650;
+      text-align: center;
+    }
+
+    .mobile-nav .mobile-download:hover {
+      background: var(--cyan-soft);
+      color: var(--cyan-ink);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      width: min(100% - 36px, var(--container));
+    }
+
+    .brand img {
+      width: 180px;
+    }
+
+    .download-pill {
+      display: none;
+    }
+
+    .mobile-nav {
+      width: min(100% - 36px, var(--container));
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+
+    if (!toggle || !nav) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      if (open) {
+        nav.setAttribute('data-open', 'true');
+      } else {
+        nav.removeAttribute('data-open');
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    nav.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

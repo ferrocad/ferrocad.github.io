@@ -1,0 +1,684 @@
+<div
+  class="viewport"
+  role="img"
+  aria-label="FerroCAD viewport showing a parametric bearing bracket with grid, axes, transform gizmo, selection plane and coordinate HUD."
+>
+  <div class="vp-scene" aria-hidden="true">
+    <div class="scene-grid">
+      <span class="grid-axis grid-axis-x"></span>
+      <span class="grid-axis grid-axis-y"></span>
+    </div>
+
+    <svg class="vp-model" viewBox="0 0 640 530" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="top-face" x1="180" y1="244" x2="470" y2="374" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e4e9ed" />
+          <stop offset="0.48" stop-color="#c8d0d7" />
+          <stop offset="1" stop-color="#9da7b1" />
+        </linearGradient>
+        <linearGradient id="side-face" x1="320" y1="370" x2="320" y2="412" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#97a2ac" />
+          <stop offset="0.55" stop-color="#7a858f" />
+          <stop offset="1" stop-color="#5a6570" />
+        </linearGradient>
+        <linearGradient id="barrel-body" x1="333" y1="128" x2="248" y2="255" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#eef2f5" />
+          <stop offset="0.16" stop-color="#d5dce2" />
+          <stop offset="0.48" stop-color="#b6c0c8" />
+          <stop offset="0.78" stop-color="#8a95a0" />
+          <stop offset="1" stop-color="#626e79" />
+        </linearGradient>
+        <linearGradient id="cap-face" x1="368" y1="180" x2="420" y2="286" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e2e7eb" />
+          <stop offset="0.46" stop-color="#bdc6ce" />
+          <stop offset="1" stop-color="#7c8792" />
+        </linearGradient>
+        <linearGradient id="bore-ring" x1="370" y1="190" x2="414" y2="280" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#9aa5af" />
+          <stop offset="0.5" stop-color="#4a555f" />
+          <stop offset="1" stop-color="#7e8993" />
+        </linearGradient>
+        <radialGradient id="bore-hole" cx="0.42" cy="0.38" r="0.72">
+          <stop stop-color="#0b1117" />
+          <stop offset="0.72" stop-color="#05080b" />
+          <stop offset="1" stop-color="#121b22" />
+        </radialGradient>
+        <linearGradient id="rib-face" x1="284" y1="188" x2="224" y2="330" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#e0e5e9" />
+          <stop offset="0.45" stop-color="#c2cad1" />
+          <stop offset="1" stop-color="#8e99a3" />
+        </linearGradient>
+        <radialGradient id="ground-shadow" cx="0.5" cy="0.5" r="0.5">
+          <stop stop-color="#000000" stop-opacity="0.55" />
+          <stop offset="0.55" stop-color="#000000" stop-opacity="0.22" />
+          <stop offset="1" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="purple-plane-top" x1="420" y1="250" x2="512" y2="292" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#b9b3ff" stop-opacity="0.36" />
+          <stop offset="1" stop-color="#7169e6" stop-opacity="0.16" />
+        </linearGradient>
+        <filter id="cyan-glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.2" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <filter id="purple-glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="7" result="blur" />
+          <feColorMatrix
+            in="blur"
+            type="matrix"
+            values="0.48 0 0 0 0.08  0 0.44 0 0 0.06  0 0 0.85 0 0.26  0 0 0 0.7 0"
+          />
+          <feMerge>
+            <feMergeNode />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <marker id="arrow-x" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 Z" fill="#ed7f6c" />
+        </marker>
+        <marker id="arrow-y" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 Z" fill="#73bd93" />
+        </marker>
+        <marker id="arrow-z" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+          <path d="M 0 1 L 9 5 L 0 9 Z" fill="#38bdf8" />
+        </marker>
+      </defs>
+
+      <!-- Model ground shadow -->
+      <ellipse cx="326" cy="392" rx="244" ry="46" fill="url(#ground-shadow)" opacity="0.85" />
+
+      <!-- Base plate: extruded side -->
+      <path
+        d="M 90 304 L 299.9 368 Q 320 374 340.1 368 L 550 304 L 550 330 Q 550 340 530 346 L 340.1 404 Q 320 411 299.9 404 L 110 346 Q 90 340 90 330 Z"
+        fill="url(#side-face)"
+      />
+      <path
+        d="M 340.1 368 L 550 304 L 550 330 Q 550 340 530 346 L 340.1 404 Z"
+        fill="#0a1015"
+        fill-opacity="0.22"
+      />
+      <path d="M 110 346 L 299.9 404 Q 320 411 340.1 404" stroke="#e8edf1" stroke-opacity="0.16" stroke-width="1" />
+
+      <!-- Base plate: top face -->
+      <path
+        d="M 299.9 241 Q 320 235 340.1 241 L 529.9 298 Q 550 304 529.9 310 L 340.1 368 Q 320 374 299.9 368 L 110.1 310 Q 90 304 110.1 298 Z"
+        fill="url(#top-face)"
+        stroke="#f2f5f7"
+        stroke-opacity="0.52"
+        stroke-width="1.1"
+      />
+      <path
+        d="M 299.9 241 Q 320 235 340.1 241 L 529.9 298 Q 550 304 529.9 310 L 340.1 368 Q 320 374 299.9 368 L 110.1 310 Q 90 304 110.1 298 Z"
+        fill="none"
+        stroke="#5a6772"
+        stroke-opacity="0.22"
+        stroke-width="1"
+        transform="translate(0 1.4)"
+      />
+
+      <!-- Mounting holes -->
+      <g>
+        <ellipse cx="166" cy="300" rx="16" ry="6" fill="#0a0f14" stroke="#919ba4" stroke-width="1.5" />
+        <ellipse cx="166" cy="298.4" rx="12.7" ry="4.4" fill="#05080b" />
+        <path d="M 152 303 A 16 6 0 0 0 180 303" stroke="#3b4650" stroke-width="1.2" fill="none" />
+        <path d="M 152 297.4 A 16 6 0 0 1 180 297.4" stroke="#f2f5f7" stroke-opacity="0.42" stroke-width="0.9" fill="none" />
+      </g>
+      <g>
+        <ellipse cx="474" cy="300" rx="16" ry="6" fill="#0a0f14" stroke="#919ba4" stroke-width="1.5" />
+        <ellipse cx="474" cy="298.4" rx="12.7" ry="4.4" fill="#05080b" />
+        <path d="M 460 303 A 16 6 0 0 0 488 303" stroke="#3b4650" stroke-width="1.2" fill="none" />
+        <path d="M 460 297.4 A 16 6 0 0 1 488 297.4" stroke="#f2f5f7" stroke-opacity="0.42" stroke-width="0.9" fill="none" />
+      </g>
+      <g>
+        <ellipse cx="320" cy="350" rx="15" ry="5.5" fill="#0a0f14" stroke="#919ba4" stroke-width="1.4" />
+        <ellipse cx="320" cy="348.6" rx="12" ry="4" fill="#05080b" />
+        <path d="M 307 352.8 A 15 5.5 0 0 0 333 352.8" stroke="#3b4650" stroke-width="1.1" fill="none" />
+      </g>
+
+      <!-- Barrel shadow on base -->
+      <ellipse cx="364" cy="290" rx="86" ry="26" fill="url(#ground-shadow)" opacity="0.72" />
+
+      <!-- Bearing barrel -->
+      <path
+        d="M 294 126.4 L 416 172.4 A 68 68 0 0 1 368 299.6 L 246 253.6 A 68 68 0 0 1 294 126.4 Z"
+        fill="url(#barrel-body)"
+        stroke="#f3f6f8"
+        stroke-opacity="0.32"
+        stroke-width="1"
+      />
+      <path d="M 302 132 L 414 176" stroke="#ffffff" stroke-opacity="0.54" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 268 250 L 365 291" stroke="#2c3740" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Front cap and bore -->
+      <ellipse
+        cx="392"
+        cy="236"
+        rx="46"
+        ry="68"
+        transform="rotate(21 392 236)"
+        fill="url(#cap-face)"
+        stroke="#f4f7f9"
+        stroke-opacity="0.56"
+        stroke-width="0.9"
+      />
+      <ellipse
+        cx="392"
+        cy="236"
+        rx="34"
+        ry="51"
+        transform="rotate(21 392 236)"
+        fill="url(#bore-ring)"
+        stroke="#48535d"
+        stroke-width="1.8"
+      />
+      <ellipse
+        cx="384.5"
+        cy="234.5"
+        rx="24.5"
+        ry="38.5"
+        transform="rotate(21 384.5 234.5)"
+        fill="url(#bore-hole)"
+        stroke="#111a20"
+        stroke-width="1.4"
+      />
+      <ellipse
+        cx="381"
+        cy="233.6"
+        rx="20.5"
+        ry="32"
+        transform="rotate(21 381 233.6)"
+        fill="#090f14"
+        fill-opacity="0.8"
+      />
+      <path
+        d="M 365 252 A 27 42 0 0 0 404 270"
+        stroke="#38bdf8"
+        stroke-opacity="0.24"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        filter="url(#cyan-glow)"
+      />
+      <ellipse
+        cx="387"
+        cy="235"
+        rx="28"
+        ry="43"
+        transform="rotate(21 387 235)"
+        fill="none"
+        stroke="#7dd3fc"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-dasharray="70 210"
+        stroke-dashoffset="-42"
+        filter="url(#cyan-glow)"
+      />
+
+      <!-- Structural rib / gusset -->
+      <polygon points="286,185 288,343 302,336 300,178" fill="#697580" />
+      <path d="M 286 185 L 208 321 L 288 343 Z" fill="url(#rib-face)" stroke="#f1f4f6" stroke-opacity="0.4" stroke-width="1" />
+      <path d="M 286 186 L 208 321" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M 286 186 L 288 342" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.1" />
+
+      <!-- Translucent workplane / selection volume -->
+      <g filter="url(#purple-glow)">
+        <polygon
+          points="415,271 480,291 480,318 415,298"
+          fill="#766ee8"
+          fill-opacity="0.17"
+          stroke="#b8b1ff"
+          stroke-opacity="0.46"
+          stroke-width="0.9"
+        />
+        <polygon
+          points="480,291 521,266 521,293 480,318"
+          fill="#766ee8"
+          fill-opacity="0.1"
+          stroke="#b8b1ff"
+          stroke-opacity="0.4"
+          stroke-width="0.9"
+        />
+        <polygon
+          points="455,246 521,266 480,291 415,271"
+          fill="url(#purple-plane-top)"
+          stroke="#c8c2ff"
+          stroke-opacity="0.8"
+          stroke-width="1"
+        />
+        <polyline points="415,271 455,246 521,266" fill="none" stroke="#e2dfff" stroke-opacity="0.7" stroke-width="1" />
+        <circle cx="455" cy="246" r="2.2" fill="#e6e3ff" />
+        <circle cx="415" cy="271" r="2.2" fill="#e6e3ff" />
+        <circle cx="521" cy="266" r="2.2" fill="#e6e3ff" />
+        <circle cx="480" cy="291" r="2" fill="#e6e3ff" />
+      </g>
+
+      <!-- Transform gizmo -->
+      <g aria-hidden="true">
+        <path d="M 282 448 A 27 18 -18 0 1 326 439" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.2" />
+        <line x1="304" y1="456" x2="362" y2="481" stroke="#ed7f6c" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arrow-x)" />
+        <line x1="304" y1="456" x2="366" y2="426" stroke="#73bd93" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arrow-y)" />
+        <line x1="304" y1="456" x2="304" y2="402" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round" marker-end="url(#arrow-z)" />
+        <circle cx="304" cy="456" r="4.8" fill="#10171e" stroke="#b7c1ca" stroke-width="1.3" />
+        <circle cx="304" cy="456" r="1.7" fill="#dbe3e9" />
+        <text x="371" y="488" fill="#ed7f6c" font-family="JetBrains Mono Variable, monospace" font-size="10.5">X</text>
+        <text x="375" y="428" fill="#73bd93" font-family="JetBrains Mono Variable, monospace" font-size="10.5">Y</text>
+        <text x="298" y="394" fill="#38bdf8" font-family="JetBrains Mono Variable, monospace" font-size="10.5">Z</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="vp-toolbar" aria-hidden="true">
+    <span class="vp-chip is-active">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.25" y="2.75" width="11.5" height="10.5" rx="2" />
+        <path d="M5.1 2.8v10.4M8 2.8v10.4M10.9 2.8v10.4M2.3 5.4h11.4M2.3 8h11.4M2.3 10.6h11.4" />
+      </svg>
+      Grid
+    </span>
+    <span class="vp-chip">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 9.3V2.3M8.8 3.7 7.5 2.25 6.2 3.7M7.5 9.3H14M12.5 10.6 14 9.25l-1.5-1.35M7.5 9.3 2.5 14M2.65 12l-.15 2 2-.05" />
+      </svg>
+      Axes
+    </span>
+    <span class="vp-chip">WP: XY</span>
+    <span class="vp-chip">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 2.2v11.6M2.2 8h11.6" />
+        <rect x="6.4" y="6.4" width="3.2" height="3.2" rx="0.6" fill="currentColor" stroke="none" />
+        <circle cx="8" cy="2.2" r="1.4" fill="#38bdf8" stroke="none" />
+        <circle cx="8" cy="13.8" r="1.4" fill="#ed7f6c" stroke="none" />
+        <circle cx="13.8" cy="8" r="1.4" fill="#73bd93" stroke="none" />
+      </svg>
+      Gizmo
+    </span>
+    <span class="vp-chip">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2.4 5V3.3c0-.5.4-.9.9-.9H5M7.2 2.4h1.8M11.2 2.4h.6c.5 0 .9.4.9.9V5M2.4 7.2V9M2.4 11.2v1.1c0 .5.4.9.9.9h1.5M7.2 13.2h1.8M11.2 13.2h.7c.5 0 .9-.4.9-.9v-1.7" />
+        <path d="M7.15 7.5 8.9 11.9c.2.5.9.5 1.1 0l.55-1.4 1.4-.55c.5-.2.5-.9 0-1.1L7.55 7.05c-.5-.2-.95.25-.4.45Z" fill="currentColor" stroke="none" />
+      </svg>
+      Select: Body
+    </span>
+    <span class="vp-chip">
+      <span class="vp-dot"></span>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 2.5V8a5 5 0 0 0 10 0V2.5h-3V8a2 2 0 0 1-4 0V2.5ZM3 5.25h3M10 5.25h3" />
+      </svg>
+      Snap
+    </span>
+  </div>
+
+  <div class="vp-navcube" aria-hidden="true">
+    <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="56" r="37" fill="rgba(8,12,17,0.54)" />
+      <path d="M 23 43 A 37 37 0 0 1 86 41" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" stroke-linecap="round" />
+      <path d="M 22 67 A 37 37 0 0 0 88 67" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-linecap="round" />
+      <text x="55" y="11" text-anchor="middle" fill="#7e8a96" font-family="JetBrains Mono Variable, monospace" font-size="8">N</text>
+      <text x="103" y="59" text-anchor="middle" fill="#7e8a96" font-family="JetBrains Mono Variable, monospace" font-size="8">E</text>
+      <text x="55" y="108" text-anchor="middle" fill="#7e8a96" font-family="JetBrains Mono Variable, monospace" font-size="8">S</text>
+      <text x="7" y="59" text-anchor="middle" fill="#7e8a96" font-family="JetBrains Mono Variable, monospace" font-size="8">W</text>
+      <polygon points="55,26 77,38 55,50 33,38" fill="#3c4650" stroke="#a8b2bc" stroke-width="1" stroke-linejoin="round" />
+      <polygon points="33,38 55,50 55,76 33,64" fill="#1a2129" stroke="#89949e" stroke-width="1" stroke-linejoin="round" />
+      <polygon points="55,50 77,38 77,64 55,76" fill="#252e37" stroke="#89949e" stroke-width="1" stroke-linejoin="round" />
+      <path d="M 33 38 55 26 77 38" stroke="#d5dde4" stroke-opacity="0.45" stroke-width="0.9" />
+      <text x="44" y="61" text-anchor="middle" fill="#d3dbe2" font-family="Inter Variable, sans-serif" font-size="10.5" font-weight="600">F</text>
+      <text x="66" y="61" text-anchor="middle" fill="#d3dbe2" font-family="Inter Variable, sans-serif" font-size="10.5" font-weight="600">R</text>
+    </svg>
+  </div>
+
+  <div class="vp-coords" aria-hidden="true">
+    <span><b class="coord-x">X</b> 48.00</span>
+    <span><b class="coord-y">Y</b> 24.00</span>
+    <span><b class="coord-z">Z</b> 12.50</span>
+    <span class="coord-dim">08.0</span>
+  </div>
+
+  <div class="vp-tools" aria-hidden="true">
+    <span class="vp-tool is-active"><kbd>1</kbd> Move</span>
+    <span class="vp-tool"><kbd>2</kbd> Push/Pull</span>
+    <span class="vp-tool"><kbd>3</kbd> Fillet</span>
+    <span class="vp-tool"><kbd>4</kbd> Inspect</span>
+    <span class="vp-tool"><kbd>5</kbd> Sketch: Polyline</span>
+  </div>
+</div>
+
+<style>
+  .viewport {
+    position: relative;
+    aspect-ratio: 1.12 / 1;
+    min-height: 470px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.095);
+    border-radius: 5px;
+    background:
+      radial-gradient(115% 95% at 50% 38%, #1e2632 0%, #131a23 44%, #0f1218 100%);
+    box-shadow: var(--shadow-panel);
+    isolation: isolate;
+  }
+
+  .viewport::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse at 48% 60%, rgba(56, 189, 248, 0.075), transparent 49%),
+      linear-gradient(180deg, rgba(15, 18, 24, 0.18), transparent 25%, transparent 66%, rgba(15, 18, 24, 0.58));
+    pointer-events: none;
+  }
+
+  .viewport::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.055),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+    pointer-events: none;
+  }
+
+  .vp-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .scene-grid {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    width: 1250px;
+    height: 1250px;
+    margin-top: -625px;
+    margin-left: -625px;
+    transform: perspective(880px) rotateX(59deg) rotateZ(-42deg);
+    transform-origin: center;
+    background-image:
+      linear-gradient(rgba(125, 195, 224, 0.115) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 195, 224, 0.115) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      radial-gradient(circle, rgba(255, 255, 255, 0.26) 1px, transparent 1.35px);
+    background-size:
+      160px 160px,
+      160px 160px,
+      40px 40px,
+      40px 40px,
+      40px 40px;
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      20px 20px;
+    opacity: 0.7;
+    -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 0%, #000 30%, transparent 68%);
+    mask-image: radial-gradient(circle at 50% 48%, #000 0%, #000 30%, transparent 68%);
+  }
+
+  .grid-axis {
+    position: absolute;
+    display: block;
+  }
+
+  .grid-axis-x {
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    transform: translateY(-50%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(225, 108, 93, 0.55) 22%,
+      rgba(239, 126, 109, 0.8) 50%,
+      rgba(225, 108, 93, 0.55) 78%,
+      transparent
+    );
+  }
+
+  .grid-axis-y {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(56, 189, 248, 0.55) 22%,
+      rgba(56, 189, 248, 0.88) 50%,
+      rgba(56, 189, 248, 0.55) 78%,
+      transparent
+    );
+  }
+
+  .vp-model {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: min(94%, 610px);
+    overflow: visible;
+    filter: drop-shadow(0 26px 28px rgba(0, 0, 0, 0.38));
+    transform: translate(-50%, -48%);
+    pointer-events: none;
+  }
+
+  .vp-toolbar {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    left: 14px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .vp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 9px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 5px;
+    background: rgba(12, 17, 23, 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.045),
+      0 8px 18px -12px rgba(0, 0, 0, 0.85);
+    color: #b6bfc8;
+    font-size: 11px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .vp-chip svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+
+  .vp-chip.is-active {
+    border-color: rgba(56, 189, 248, 0.34);
+    background: rgba(27, 82, 105, 0.28);
+    color: #c9edfc;
+  }
+
+  .vp-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+  }
+
+  .vp-navcube {
+    position: absolute;
+    top: 50px;
+    right: 14px;
+    z-index: 5;
+    width: 102px;
+    height: 102px;
+    opacity: 0.94;
+  }
+
+  .vp-navcube svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .vp-coords {
+    position: absolute;
+    bottom: 57px;
+    left: 14px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 29px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 5px;
+    background: rgba(11, 16, 21, 0.82);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    color: #cdd5dd;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .vp-coords b {
+    margin-right: 3px;
+    font-weight: 600;
+  }
+
+  .coord-x {
+    color: #ed816d;
+  }
+
+  .coord-y {
+    color: #73bd93;
+  }
+
+  .coord-z {
+    color: #38bdf8;
+  }
+
+  .coord-dim {
+    padding-left: 10px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    color: #8f9aa6;
+  }
+
+  .vp-tools {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    z-index: 5;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
+  }
+
+  .vp-tools::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vp-tool {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 9px;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    border-radius: 5px;
+    background: rgba(13, 18, 24, 0.78);
+    color: #c1c9d1;
+    font-size: 10.5px;
+    line-height: 1;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .vp-tool kbd {
+    color: #7e8995;
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .vp-tool.is-active {
+    border-color: rgba(56, 189, 248, 0.25);
+    background: rgba(22, 61, 79, 0.3);
+    color: #d6f1fc;
+  }
+
+  .vp-tool.is-active kbd {
+    color: #72c8e8;
+  }
+
+
+  @media (max-width: 760px) {
+    .viewport {
+      min-height: 440px;
+      aspect-ratio: auto;
+      height: clamp(440px, 80vw, 560px);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .vp-toolbar {
+      right: 12px;
+      left: 12px;
+      max-width: none;
+    }
+
+    .vp-navcube {
+      display: none;
+    }
+
+    .vp-chip {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    .vp-coords {
+      bottom: 53px;
+      left: 12px;
+      gap: 9px;
+      padding: 0 9px;
+      font-size: 9.5px;
+    }
+
+    .vp-tools {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+    }
+
+    .vp-tool {
+      height: 26px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+  }
+</style>

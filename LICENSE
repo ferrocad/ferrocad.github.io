@@ -1,0 +1,20 @@
+FerroCAD website
+Copyright (c) 2026 FerroCAD contributors
+
+SPDX-License-Identifier: LGPL-2.1-or-later OR Apache-2.0
+
+This repository is dual-licensed. You may use, modify, and distribute the
+source code and original site assets under the terms of either of the
+following licenses, at your option:
+
+  * GNU Lesser General Public License, version 2.1 or (at your option) any
+    later version — see LICENSE-LGPL-2.1.txt
+    SPDX: LGPL-2.1-or-later
+
+  * Apache License, Version 2.0 — see LICENSE-APACHE.txt
+    SPDX: Apache-2.0
+
+Third-party and brand material is excluded from this dual license. In
+particular, product screenshots remain under the license of the FerroCAD
+project, bundled fonts remain under the SIL Open Font License 1.1, and the
+FerroCAD name and logo remain project brand assets. See NOTICE for details.

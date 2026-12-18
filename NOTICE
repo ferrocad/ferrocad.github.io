@@ -1,0 +1,34 @@
+FerroCAD website — third-party and brand notices
+
+This repository's source code and original site assets are dual-licensed
+under LGPL-2.1-or-later OR Apache-2.0 (see LICENSE). The following material is
+not offered under that dual license:
+
+Official FerroCAD branding
+  The files in public/branding/, public/favicon.*, public/apple-touch-icon.png,
+  public/android-chrome-*.png and src/assets/branding/ are copied from the
+  FerroCAD logo pack in https://github.com/ferrocad/ferrocad/tree/main/branding
+  (Copyright FerroCAD contributors). The FerroCAD name, logo, gear mark,
+  wordmark and app icon are project brand identifiers. The software licenses
+  above do not grant permission to use them as trademarks or to imply
+  endorsement.
+
+  The wordmark and tagline contain outlines derived from Noto Sans Display
+  (Copyright 2010, 2012-2020 Google Inc.), licensed under the SIL Open Font
+  License, Version 1.1. See public/branding/LICENSE-Noto-OFL.txt and
+  src/assets/branding/LICENSE-Noto-OFL.txt.
+
+Product screenshots
+  public/images/ferrocad-shell.webp is a capture of the FerroCAD application
+  from https://github.com/ferrocad/ferrocad and remains licensed under
+  LGPL-2.1-or-later.
+
+Bundled fonts
+  Inter and JetBrains Mono are distributed under the SIL Open Font License,
+  Version 1.1, via the @fontsource-variable packages. The Inter TrueType files
+  in src/assets/fonts/ are used at build time to render the Open Graph image;
+  see src/assets/fonts/OFL.txt.
+
+Build-time and runtime dependencies
+  Astro, Fontsource, astro-og-canvas, CanvasKit and other npm dependencies keep
+  their respective licenses. See package-lock.json and node_modules/*/LICENSE.
